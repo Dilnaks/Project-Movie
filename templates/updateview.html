@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Update Movie</h1>
+
+<form action="" method="post">
+    {% csrf_token %}
+
+    <label for=""> Movie Title:</label>
+    <input type="text" name="title" placeholder="Enter Movie Name" value="{{ movie.title}}">
+
+    <label for="">Description:</label>
+    <input type="text" name="description" placeholder="Movie description..." value="{{ movie.description}}">
+
+    <label for="">Release Date:</label>
+    <input type="date" name="release_date" placeholder="Enter release date" value="{{ movie.release_date}}">
+
+    <label for="">Actors:</label>
+    <input type="text" name="actors" placeholder=" Actors Name" value="{{ movie.actors}}">
+
+    <label for=""> Rating:</label>
+    <input type="text" name="rating" value="{{ movie.rating}}">
+
+    <label for=""> Category:</label>
+    <select name="category"  value="{{ movie.category}}">
+    {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if cat.id == movie.category.id %}selected{% endif %}>
+            {{ cat.name }}
+        </option>
+    {% endfor %}
+</select>
+
+
+
+    <input type="submit" value="Update">
+
+
+</form>
+</body>
+</html>
